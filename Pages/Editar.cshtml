@@ -1,0 +1,81 @@
+
+@page
+@model ProyectoRazor.Pages.EditarModel
+
+@{
+    ViewData["Title"] = "Editar videojuego";
+}
+
+<section class="container py-5">
+
+    <h1 class="text-center mb-4">EDITAR VIDEOJUEGO</h1>
+
+    <form method="post">
+
+        <input type="hidden" asp-for="Juego.Id" />
+
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="Juego.Nombre" class="form-label">
+                Nombre del videojuego
+            </label>
+            <input asp-for="Juego.Nombre" class="form-control" />
+            <span asp-validation-for="Juego.Nombre" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Juego.Descripcion" class="form-label">
+                Descripción
+            </label>
+            <textarea asp-for="Juego.Descripcion"
+                      class="form-control"
+                      rows="4"></textarea>
+            <span asp-validation-for="Juego.Descripcion" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Juego.Genero" class="form-label">
+                Género
+            </label>
+            <input asp-for="Juego.Genero" class="form-control" />
+            <span asp-validation-for="Juego.Genero" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Juego.Plataforma" class="form-label">
+                Plataforma
+            </label>
+            <input asp-for="Juego.Plataforma" class="form-control" />
+            <span asp-validation-for="Juego.Plataforma" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Juego.Imagen" class="form-label">
+                URL de la imagen
+            </label>
+            <input asp-for="Juego.Imagen" class="form-control" />
+            <span asp-validation-for="Juego.Imagen" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Juego.UrlJuego" class="form-label">
+                URL del videojuego
+            </label>
+            <input asp-for="Juego.UrlJuego" class="form-control" />
+            <span asp-validation-for="Juego.UrlJuego" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-gamer">
+            GUARDAR CAMBIOS
+        </button>
+
+        <a asp-page="/Detalles"
+           asp-route-id="@Model.Juego.Id"
+           class="btn btn-gamer">
+            VOLVER
+        </a>
+
+    </form>
+
+</section>

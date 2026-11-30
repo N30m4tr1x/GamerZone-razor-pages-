@@ -1,0 +1,55 @@
+
+@page
+@model ProyectoRazor.Pages.NosotrosModel
+
+@{
+    ViewData["Title"] = "Nosotros";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/nosotros.css" asp-append-version="true" />
+}
+
+<section class="nosotros-page container py-5">
+
+    <h1 class="text-center mb-4">SOBRE GAMERZONE</h1>
+
+    <div class="nosotros-section text-center mb-5">
+
+        <h2>¿Quiénes somos?</h2>
+
+        <p>
+            GamerZone es una plataforma creada para los amantes de los videojuegos.
+            Nuestro objetivo es ofrecer un espacio donde los jugadores puedan
+            descubrir nuevos títulos, explorar diferentes géneros y conocer
+            información sobre sus videojuegos favoritos.
+        </p>
+
+    </div>
+
+    <div class="nosotros-section text-center mb-5">
+
+        <h2>Nuestra misión</h2>
+
+        <p>
+            Queremos facilitar el descubrimiento de videojuegos mediante un
+            catálogo organizado y actualizado, ofreciendo información útil
+            sobre cada título.
+        </p>
+
+    </div>
+
+    <div class="nosotros-section text-center">
+
+        <h2>Nuestra tecnología</h2>
+
+        <p>
+            GamerZone fue desarrollado utilizando ASP.NET Core Razor Pages,
+            C#, SQLite y una API externa de videojuegos llamada FreeToGame.
+            Estas tecnologías permiten consultar, almacenar y modificar
+            información de los videojuegos.
+        </p>
+
+    </div>
+
+</section>

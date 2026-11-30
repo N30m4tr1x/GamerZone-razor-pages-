@@ -1,0 +1,154 @@
+
+/* ==============================
+   CATÁLOGO FREETOGAME
+============================== */
+
+.catalogo-page {
+    min-height: 75vh;
+    padding-top: 60px !important;
+    padding-bottom: 70px !important;
+}
+
+/* Título */
+
+.catalogo-page h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    color: #00ffff;
+    text-shadow: 0 0 12px rgba(0, 255, 255, 0.5);
+    letter-spacing: 2px;
+}
+
+.catalogo-page > p {
+    color: #c5c5d0;
+    font-size: 1.05rem;
+}
+
+/* Buscador y filtros */
+
+.catalogo-page .form-control,
+.catalogo-page .form-select {
+    min-height: 48px;
+    background-color: #15102f;
+    color: #ffffff;
+    border: 1px solid #542b8a;
+    border-radius: 7px;
+    transition: 0.3s ease;
+}
+
+.catalogo-page .form-control:focus,
+.catalogo-page .form-select:focus {
+    border-color: #00ffff;
+    box-shadow: 0 0 12px rgba(0, 255, 255, 0.25);
+}
+
+.catalogo-page .form-control::placeholder {
+    color: #a5a5b5;
+}
+
+.catalogo-page .form-select option {
+    background-color: #15102f;
+    color: #ffffff;
+}
+
+/* Tarjetas de videojuegos */
+
+.catalogo-page .tarjeta-juego {
+    transition: 0.3s ease;
+}
+
+.catalogo-page .gamer-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: linear-gradient(145deg, #15102f, #0c0920);
+    border: 1px solid #392b59;
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.catalogo-page .gamer-card:hover {
+    transform: translateY(-7px);
+    border-color: #00ffff;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.25);
+}
+
+/* Imágenes */
+
+.catalogo-page .gamer-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-bottom: 1px solid #542b8a;
+}
+
+/* Información del videojuego */
+
+.catalogo-page .gamer-card .p-3 {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.catalogo-page .gamer-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    color: #00ffff;
+    margin-bottom: 15px;
+}
+
+.catalogo-page .gamer-card p {
+    color: #c5c5d0;
+    line-height: 1.6;
+    font-size: 0.9rem;
+}
+
+.catalogo-page .gamer-card strong {
+    color: #b026ff;
+}
+
+/* Botones */
+
+.catalogo-page .gamer-card .btn-gamer {
+    display: inline-block;
+    text-align: center;
+    margin-top: 10px;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+/* Mensaje sin resultados */
+
+.catalogo-page #sinResultados {
+    color: #b026ff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    text-shadow: 0 0 8px rgba(176, 38, 255, 0.4);
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .catalogo-page {
+        padding-top: 35px !important;
+    }
+
+    .catalogo-page h1 {
+        font-size: 1.7rem;
+    }
+
+    .catalogo-page .gamer-card img {
+        height: 200px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .catalogo-page .gamer-card .btn-gamer {
+        width: 100%;
+    }
+
+}

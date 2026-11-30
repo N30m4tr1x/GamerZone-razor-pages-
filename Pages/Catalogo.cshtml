@@ -1,0 +1,135 @@
+
+@page
+@model ProyectoRazor.Pages.CatalogoModel
+
+@{
+    ViewData["Title"] = "Catálogo";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/catalogo.css" asp-append-version="true" />
+}
+
+<section class="catalogo-page container py-5">
+
+    <h1 class="text-center mb-4">CATÁLOGO DE VIDEOJUEGOS</h1>
+
+    <p class="text-center mb-4">
+        Busca los juegos que más te gustan aquí.
+    </p>
+
+    <!-- Buscador y filtros -->
+    <div class="row g-3 mb-5">
+
+        <div class="col-md-6">
+            <input type="text"
+                   id="busquedaJuegos"
+                   class="form-control"
+                   placeholder="Buscar videojuego..." />
+        </div>
+
+        <div class="col-md-4">
+            <select id="filtroGenero" class="form-select">
+
+                <option value="Todos">Todos los géneros</option>
+
+                @foreach (var genero in Model.Generos)
+                {
+                    <option value="@genero">@genero</option>
+                }
+
+            </select>
+        </div>
+
+    </div>
+
+    <!-- Resultados -->
+    <div class="row g-4">
+
+        @foreach (var juego in Model.ListaJuegos)
+        {
+            <div class="col-md-4 tarjeta-juego"
+                 data-nombre="@juego.Nombre.ToLowerInvariant()"
+                 data-genero="@juego.Genero.Trim().ToLowerInvariant()">
+
+                <div class="gamer-card h-100">
+
+                    <img src="@juego.Imagen"
+                         alt="@juego.Nombre"
+                         class="img-fluid w-100" />
+
+                    <div class="p-3">
+
+                        <h3>@juego.Nombre</h3>
+
+                        <p>@juego.Descripcion</p>
+
+                        <p><strong>Género:</strong> @juego.Genero</p>
+
+                        <p><strong>Plataforma:</strong> @juego.Plataforma</p>
+
+                        <a href="@juego.UrlJuego"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn btn-gamer">
+                            VER JUEGO
+                        </a>
+
+                        <a asp-page="/Detalles"
+                           asp-route-id="@juego.Id"
+                           class="btn btn-gamer">
+                            VER DETALLES
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+    <p id="sinResultados" class="text-center mt-5" style="display: none;">
+        No se encontraron videojuegos con esos criterios.
+    </p>
+
+</section>
+
+@section Scripts {
+    <script>
+        const busqueda = document.getElementById("busquedaJuegos");
+        const filtroGenero = document.getElementById("filtroGenero");
+        const tarjetas = document.querySelectorAll(".tarjeta-juego");
+
+        function filtrarJuegos() {
+            const texto = busqueda.value.trim().toLowerCase();
+            const genero = filtroGenero.value.toLowerCase();
+
+            let visibles = 0;
+
+            tarjetas.forEach(tarjeta => {
+                const nombre = tarjeta.dataset.nombre || "";
+                const generoJuego = tarjeta.dataset.genero || "";
+
+                const coincideNombre = nombre.includes(texto);
+                const coincideGenero =
+                    genero === "todos" || generoJuego === genero;
+
+                const mostrar = coincideNombre && coincideGenero;
+
+                tarjeta.style.display = mostrar ? "" : "none";
+
+                if (mostrar) {
+                    visibles++;
+                }
+            });
+
+            document.getElementById("sinResultados").style.display =
+                visibles === 0 ? "" : "none";
+        }
+
+        busqueda.addEventListener("input", filtrarJuegos);
+        filtroGenero.addEventListener("change", filtrarJuegos);
+    </script>
+}

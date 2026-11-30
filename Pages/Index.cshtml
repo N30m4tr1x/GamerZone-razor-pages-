@@ -1,0 +1,113 @@
+﻿
+@page
+@model IndexModel
+
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+}
+
+<!-- LANDING PAGE -->
+<section class="home-hero">
+    <div class="container text-center">
+
+        <p class="hero-subtitle">GamerZone</p>
+
+        <h1 class="hero-title">
+            GAMERZONE
+        </h1>
+
+        <h2 class="hero-description">
+            Roms, precios, noticias y todo lo que necesites
+        </h2>
+
+        <p class="hero-text">
+            @Model.MensajeBienvenida
+        </p>
+
+        <a asp-page="/Catalogo" class="btn btn-gamer">
+            EXPLORAR CATÁLOGO
+        </a>
+
+    </div>
+</section>
+
+<!-- ESTADÍSTICAS -->
+<section class="estadisticas-section">
+
+    <div class="container">
+
+        <h2 class="estadisticas-title">
+            GAME STATISTICS
+        </h2>
+
+        <div class="estadisticas-grid">
+
+            <!-- FREETOGAME -->
+            <div class="estadistica-card">
+
+                <h3>FREE TO GAME</h3>
+
+                @if (Model.FreeToGameDisponible)
+                {
+                    <p class="contador"
+                       data-count="@Model.CantidadFreeToGame">0</p>
+
+                    <span>Juegos disponibles</span>
+                }
+                else
+                {
+                    <p class="contador">--</p>
+                    <span>API no disponible</span>
+                }
+
+            </div>
+
+            <!-- WEB API -->
+            <div class="estadistica-card">
+
+                <h3>NUESTRA WEB API</h3>
+
+                @if (Model.WebApiDisponible)
+                {
+                    <p class="contador"
+                       data-count="@Model.CantidadWebApi">0</p>
+
+                    <span>Juegos registrados</span>
+                }
+                else
+                {
+                    <p class="contador">--</p>
+                    <span>API no disponible</span>
+                }
+
+            </div>
+
+            <!-- TOTAL -->
+            <div class="estadistica-card">
+
+                <h3>TOTAL DE JUEGOS</h3>
+
+                @if (Model.FreeToGameDisponible && Model.WebApiDisponible)
+                {
+                    <p class="contador"
+                       data-count="@Model.TotalJuegos">0</p>
+
+                    <span>Juegos entre ambos catálogos</span>
+                }
+                else
+                {
+                    <p class="contador">--</p>
+                    <span>Esperando conexión</span>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

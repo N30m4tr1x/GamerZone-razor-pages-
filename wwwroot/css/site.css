@@ -1,0 +1,259 @@
+
+/* ========================================
+   GAMERZONE - ESTILOS GENERALES
+======================================== */
+
+/* FUENTES */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap');
+
+
+/* ========================================
+   CONFIGURACIÓN GENERAL
+======================================== */
+
+html {
+    font-size: 16px;
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+    background-color: #08051a;
+    color: #ffffff;
+    font-family: 'Roboto', sans-serif;
+}
+
+main {
+    flex: 1;
+}
+
+
+/* ========================================
+   BARRA DE NAVEGACIÓN
+======================================== */
+
+.gamer-navbar {
+    background-color: #100b27;
+    border-bottom: 2px solid #00ffff;
+    box-shadow: 0 3px 15px rgba(0, 255, 255, 0.2);
+    padding: 18px 0;
+}
+
+.gamer-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    font-size: 1.6rem;
+    color: #00ffff !important;
+    letter-spacing: 2px;
+    text-shadow: 0 0 12px rgba(0, 255, 255, 0.6);
+}
+
+.gamer-navbar .nav-link {
+    color: #ffffff !important;
+    font-weight: 500;
+    margin-left: 20px;
+    transition: 0.3s ease;
+}
+
+.gamer-navbar .nav-link:hover {
+    color: #00ffff !important;
+    text-shadow: 0 0 10px #00ffff;
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.gamer-footer {
+    background-color: #100b27;
+    border-top: 2px solid #b026ff;
+    padding: 35px 0 20px;
+    margin-top: 50px;
+    box-shadow: 0 -3px 15px rgba(176, 38, 255, 0.15);
+}
+
+.footer-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    color: #00ffff;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+.gamer-footer p {
+    color: #c5c5d0;
+}
+
+.copyright {
+    font-size: 0.85rem;
+    margin-top: 20px;
+    color: #a5a5b5;
+}
+
+
+/* ========================================
+   TÍTULOS
+======================================== */
+
+h1,
+h2,
+h3 {
+    font-family: 'Orbitron', sans-serif;
+    color: #00ffff;
+}
+
+h1 {
+    text-shadow: 0 0 12px rgba(0, 255, 255, 0.35);
+}
+
+
+/* ========================================
+   ENLACES Y BOTONES
+======================================== */
+
+a {
+    transition: 0.3s ease;
+}
+
+.btn-gamer {
+    display: inline-block;
+    background: linear-gradient(90deg, #00ffff, #b026ff);
+    color: #08051a;
+    border: none;
+    font-weight: 700;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.btn-gamer:hover {
+    color: #ffffff;
+    box-shadow: 0 0 15px #00ffff;
+    transform: translateY(-2px);
+}
+
+
+/* ========================================
+   FORMULARIOS
+======================================== */
+
+.form-control,
+.form-select {
+    background-color: #15102f;
+    color: #ffffff;
+    border: 1px solid #554078;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: #15102f;
+    color: #ffffff;
+    border-color: #00ffff;
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.4);
+}
+
+.form-control::placeholder {
+    color: #a5a5b5;
+}
+
+.form-select option {
+    background-color: #15102f;
+    color: #ffffff;
+}
+
+
+/* ========================================
+   TARJETAS GENERALES
+======================================== */
+
+.gamer-card {
+    background-color: #15102f;
+    border: 1px solid #392b59;
+    border-radius: 10px;
+    transition: 0.3s ease;
+}
+
+.gamer-card:hover {
+    border-color: #00ffff;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.25);
+    transform: translateY(-5px);
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .gamer-logo {
+        font-size: 1.3rem;
+    }
+
+    .gamer-navbar .nav-link {
+        margin-left: 0;
+        padding: 10px 0;
+    }
+
+    .gamer-footer {
+        text-align: center;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .btn-gamer {
+        padding: 10px 18px;
+        font-size: 0.9rem;
+    }
+
+}
+
+
+/* ========================================
+   VIDEO DE FONDO
+======================================== */
+
+body {
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+}
+
+/* Contenedor del video */
+.video-background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Video */
+.video-background video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Capa oscura */
+.video-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(8, 5, 26, 0.45);
+    z-index: -1;
+    pointer-events: none;
+}

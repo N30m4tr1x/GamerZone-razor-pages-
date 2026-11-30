@@ -1,0 +1,81 @@
+
+/* ==============================
+   PÁGINA NOSOTROS
+============================== */
+
+.nosotros-page {
+    min-height: 75vh;
+    padding-top: 70px !important;
+    padding-bottom: 80px !important;
+}
+
+/* ENCABEZADO */
+
+.nosotros-page > h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    color: #00ffff;
+    letter-spacing: 3px;
+    text-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+    margin-bottom: 60px !important;
+}
+
+/* SECCIONES INFORMATIVAS */
+
+.nosotros-section {
+    max-width: 900px;
+    margin: 0 auto 35px;
+    padding: 35px;
+    background: linear-gradient(145deg, #15102f, #0c0920);
+    border: 1px solid #392b59;
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.nosotros-section:hover {
+    border-color: #00ffff;
+    box-shadow: 0 0 18px rgba(0, 255, 255, 0.2);
+    transform: translateY(-4px);
+}
+
+/* SUBTÍTULOS */
+
+.nosotros-section h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.4rem;
+    color: #b026ff;
+    margin-bottom: 22px;
+    text-shadow: 0 0 8px rgba(176, 38, 255, 0.3);
+}
+
+/* TEXTO */
+
+.nosotros-section p {
+    color: #c5c5d0;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    margin-bottom: 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 576px) {
+
+    .nosotros-page {
+        padding-top: 40px !important;
+    }
+
+    .nosotros-section {
+        padding: 25px 20px;
+    }
+
+    .nosotros-section h2 {
+        font-size: 1.15rem;
+    }
+
+    .nosotros-section p {
+        font-size: 0.95rem;
+    }
+
+}

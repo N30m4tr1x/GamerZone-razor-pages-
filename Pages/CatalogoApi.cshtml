@@ -1,0 +1,81 @@
+
+@page
+@model ProyectoRazor.Pages.CatalogoApiModel
+
+@{
+    ViewData["Title"] = "Catálogo ASP.NET Core";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/catalogo-api.css" asp-append-version="true" />
+}
+
+<div class="api-catalogo">
+
+    <section class="api-hero">
+
+        <h1>CATÁLOGO ASP.NET CORE</h1>
+
+        <p>
+            Videojuegos registrados en nuestra propia Web API
+        </p>
+
+        <span class="api-line"></span>
+
+    </section>
+
+    @if (Model.ListaJuegos.Any())
+    {
+        <div class="api-grid">
+
+            @foreach (var juego in Model.ListaJuegos)
+            {
+                <article class="api-card">
+
+                    @if (!string.IsNullOrWhiteSpace(juego.Imagen))
+                    {
+                        <img src="@juego.Imagen"
+                             alt="Portada de @juego.Nombre"
+                             class="api-card-image" />
+                    }
+                    else
+                    {
+                        <div class="api-card-image-placeholder">
+                            PORTADA NO DISPONIBLE
+                        </div>
+                    }
+
+                    <div class="api-card-content">
+
+                        <h2>@juego.Nombre</h2>
+
+                        <div class="api-info">
+
+                            <p>
+                                <strong>GÉNERO</strong>
+                                <span>@juego.Genero</span>
+                            </p>
+
+                            <p>
+                                <strong>AÑO</strong>
+                                <span>@juego.Anio</span>
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </article>
+            }
+
+        </div>
+    }
+    else
+    {
+        <p class="api-empty">
+            No se encontraron videojuegos.
+            Comprueba que WebApiProyecto esté ejecutándose.
+        </p>
+    }
+
+</div>

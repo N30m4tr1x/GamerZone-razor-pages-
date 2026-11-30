@@ -1,0 +1,170 @@
+
+/* ==============================
+   CATÁLOGO DE NUESTRA WEB API
+============================== */
+
+.api-catalogo {
+    min-height: 75vh;
+    padding: 60px 7%;
+    background: transparent;
+    color: #ffffff;
+}
+
+/* ENCABEZADO */
+
+.api-hero {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.api-hero h1 {
+    color: #00ffff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    text-shadow: 0 0 12px #00ffff, 0 0 25px #00ffff;
+}
+
+.api-hero p {
+    color: #c5c5d8;
+    margin-top: 15px;
+    font-size: 1.1rem;
+    text-shadow: 0 2px 5px #08051a;
+}
+
+.api-line {
+    display: block;
+    width: 120px;
+    height: 3px;
+    background: #b026ff;
+    box-shadow: 0 0 12px #b026ff;
+    margin: 25px auto 0;
+}
+
+/* DISTRIBUCIÓN DE TARJETAS */
+
+.api-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(260px, 1fr)
+    );
+    gap: 28px;
+    max-width: 1200px;
+    margin: auto;
+    align-items: stretch;
+}
+
+/* TARJETAS */
+
+.api-card {
+    background: rgba(21, 16, 47, 0.78);
+    border: 1px solid #542b8a;
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 0;
+    box-shadow: 0 0 12px rgba(176, 38, 255, 0.15);
+    transition: 0.3s ease;
+}
+
+.api-card:hover {
+    transform: translateY(-7px);
+    border-color: #00ffff;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+}
+
+/* IMÁGENES */
+
+.api-card-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-bottom: 1px solid #542b8a;
+}
+
+.api-card-image-placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(16, 11, 39, 0.85);
+    color: #a5a5b5;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    border-bottom: 1px solid #542b8a;
+}
+
+/* CONTENIDO */
+
+.api-card-content {
+    padding: 20px;
+}
+
+.api-card h2 {
+    color: #ffffff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.15rem;
+    min-height: 2.8em;
+    margin: 0 0 20px;
+}
+
+/* INFORMACIÓN */
+
+.api-info {
+    padding: 0 0 5px;
+}
+
+.api-info p {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    border-top: 1px solid #352454;
+    padding-top: 12px;
+    color: #d4d4e5;
+}
+
+.api-info strong {
+    color: #b026ff;
+    letter-spacing: 1px;
+}
+
+/* CATÁLOGO VACÍO */
+
+.api-empty {
+    text-align: center;
+    color: #00ffff;
+    padding: 40px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .api-catalogo {
+        padding: 40px 5%;
+    }
+
+    .api-hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .api-grid {
+        gap: 20px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .api-catalogo {
+        padding: 30px 15px;
+    }
+
+    .api-card h2 {
+        font-size: 1rem;
+    }
+
+}

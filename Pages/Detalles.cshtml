@@ -1,0 +1,60 @@
+
+@page
+@model ProyectoRazor.Pages.DetallesModel
+
+@{
+    ViewData["Title"] = "Detalles";
+}
+
+<section class="container py-5">
+
+    <h1 class="text-center mb-4">DETALLES</h1>
+
+    <div class="row g-4 align-items-center">
+
+        <div class="col-md-5">
+            <img src="@Model.Juego.Imagen"
+                 alt="@Model.Juego.Nombre"
+                 class="img-fluid rounded" />
+        </div>
+
+        <div class="col-md-7">
+
+            <h2>@Model.Juego.Nombre</h2>
+
+            <p>@Model.Juego.Descripcion</p>
+
+            <p>
+                <strong>Género:</strong> @Model.Juego.Genero
+            </p>
+
+            <p>
+                <strong>Plataforma:</strong> @Model.Juego.Plataforma
+            </p>
+
+            <p>
+                <strong>ID:</strong> @Model.Juego.Id
+            </p>
+
+            <a href="@Model.Juego.UrlJuego"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-gamer">
+                VER JUEGO
+            </a>
+
+            <a asp-page="/Editar"
+               asp-route-id="@Model.Juego.Id"
+               class="btn btn-gamer">
+                EDITAR
+            </a>
+
+            <a asp-page="/Catalogo" class="btn btn-gamer">
+                VOLVER
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
